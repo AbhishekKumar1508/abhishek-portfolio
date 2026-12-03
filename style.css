@@ -1,0 +1,478 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+
+    background:
+        linear-gradient(rgba(5, 12, 25, 0.65),
+                        rgba(5, 12, 25, 0.75)),
+        url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+/* Navigation */
+nav {
+    background: rgba(10, 20, 40, 0.90);
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px #0008;
+}
+
+nav h2 {
+    color: #00d4ff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #00d4ff;
+}
+
+/* Home */
+.hero {
+    text-align: center;
+    padding: 130px 20px;
+    min-height: 500px;
+    background: rgba(5, 12, 25, 0.35);
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+    color: #00d4ff;
+    animation: fadeIn 1.5s ease;
+}
+
+.hero h2 {
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #d0d9e8;
+    font-size: 18px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 30px;
+    background: #00d4ff;
+    color: #080d1b;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px #00d4ff;
+}
+
+/* Sections */
+section:not(.hero) {
+    padding: 75px 10%;
+    text-align: center;
+    background: rgba(5, 12, 25, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+section h2 {
+    color: #00d4ff;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+section p {
+    color: #d0d9e8;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+/* Photo */
+#about img {
+    max-width: 100%;
+    height: auto;
+    margin: 20px 0;
+    border: 3px solid #00d4ff;
+    box-shadow: 0 0 20px #00d4ff55;
+}
+
+/* Skills */
+.skill-box {
+    max-width: 650px;
+    margin: 30px auto;
+    text-align: left;
+}
+
+.skill {
+    margin-bottom: 28px;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: white;
+    font-weight: bold;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 13px;
+    background: #26344e;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    border-radius: 20px;
+    width: 0;
+    animation: fillBar 2s ease forwards;
+    background: linear-gradient(90deg, #0066ff, #00d4ff);
+    box-shadow: 0 0 12px #00d4ff;
+}
+
+.html { --skill-width: 80%; }
+.css { --skill-width: 65%; }
+.computer { --skill-width: 75%; }
+.communication { --skill-width: 70%; }
+
+@keyframes fillBar {
+    from { width: 0; }
+    to { width: var(--skill-width); }
+}
+
+.skill-intro {
+    color: #b8c7df;
+    text-align: center;
+}
+
+/* Projects */
+#projects p {
+    background: rgba(20, 33, 61, 0.85);
+    padding: 18px;
+    margin: 12px auto;
+    max-width: 450px;
+    border-radius: 10px;
+    border: 1px solid #24446c;
+}
+
+/* Contact */
+#contact p {
+    margin: 15px;
+}
+
+.social-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.social-btn {
+    display: inline-block;
+    padding: 14px 25px;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.social-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px #00d4ff;
+}
+
+.whatsapp { background: #25D366; }
+.instagram { background: #E1306C; }
+.email { background: #2563eb; }
+
+/* Footer */
+footer {
+    text-align: center;
+    background: rgba(10, 20, 40, 0.95);
+    color: white;
+    padding: 25px;
+    border-top: 2px solid #00d4ff;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+        display: inline-block;
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero h2 {
+        font-size: 21px;
+    }
+
+    section:not(.hero) {
+        padding: 50px 6%;
+    }
+}
+.profile-photo {
+    width: 220px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid #00d4ff;
+    box-shadow: 0 0 25px #00d4ff;
+    margin: 20px auto;
+    transition: 0.4s;
+}
+
+.profile-photo:hover {
+    transform: scale(1.05);
+}	
+
+.home-photo {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    object-position: center 35%;
+    border-radius: 50%;
+    border: 4px solid #00d4ff;
+    box-shadow: 0 0 25px #00d4ff;
+    margin-bottom: 25px;
+    transition: 0.4s;
+}
+
+.home-photo:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 40px #00d4ff;
+}
+
+/* Education Section */
+
+.education-card {
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 30px;
+    background: rgba(10, 25, 50, 0.88);
+    border: 1px solid #00d4ff;
+    border-radius: 18px;
+    box-shadow: 0 0 20px #00d4ff30;
+    transition: 0.3s;
+}
+
+.education-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px #00d4ff80;
+}
+
+.education-card h3 {
+    color: #00d4ff;
+    margin-bottom: 20px;
+}
+
+/* Education Cards */
+
+.education-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.education-card {
+    width: 280px;
+    padding: 30px 20px;
+    background: rgba(10, 25, 50, 0.88);
+    border: 1px solid #00d4ff;
+    border-radius: 18px;
+    transition: 0.4s;
+    box-shadow: 0 0 20px #00d4ff30;
+}
+
+.education-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px #00d4ff80;
+}
+
+.education-icon {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.education-card h3 {
+    color: #00d4ff;
+    margin-bottom: 15px;
+}
+
+.education-tag {
+    display: inline-block;
+    background: #00d4ff;
+    color: #080d1b;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+.resume-button {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.resume-button a {
+    display: inline-block;
+    background: #00d9ff;
+    color: #06121f;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.resume-button a:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+#typing {
+    color: #00d4ff;
+    font-weight: bold;
+    border-right: 3px solid #00d4ff;
+    padding-right: 5px;
+}
+
+/* Dark Mode Button */
+
+#theme-toggle {
+    background: #00d4ff;
+    color: #101b3f;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Dark Theme */
+
+body.dark-mode {
+    background: #121212;
+    color: white;
+}
+
+body.dark-mode section {
+    background: #121212;
+    color: white;
+}
+
+body.dark-mode section h2 {
+    color: #00d4ff;
+}
+
+body.dark-mode .education-card,
+body.dark-mode .project-card {
+    background: #252525;
+    color: white;
+}
+
+body.dark-mode #about p {
+    color: #ddd;
+}
+
+body.dark-mode .skill-info {
+    color: white;
+}
+
+/* Scroll To Top Button */
+
+#topBtn {
+    display: none;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #00d4ff;
+    color: #101b3f;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 999;
+}
+
+#topBtn:hover {
+    background: #101b3f;
+    color: white;
+}
+
+/* Visitor Counter */
+
+.visitor-box {
+    background: #101b3f;
+    color: white;
+    max-width: 250px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000020;
+}
+
+.visitor-box h3 {
+    font-size: 45px;
+    color: #00d4ff;
+}
+
+.visitor-box p {
+    margin-top: 10px;
+}
+
+body.dark-mode .visitor-box {
+    background: #252525;
+}
